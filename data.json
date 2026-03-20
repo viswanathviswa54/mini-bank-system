@@ -1,0 +1,202 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "user1",
+      "balance": 200
+    },
+    {
+      "id": 2,
+      "name": "vihan",
+      "balance": 0
+    },
+    {
+      "id": 3,
+      "name": "TestUser",
+      "balance": 0
+    },
+    {
+      "id": 4,
+      "name": "Alice",
+      "balance": 0
+    },
+    {
+      "id": 5,
+      "name": "Bob",
+      "balance": 0
+    },
+    {
+      "id": 6,
+      "name": "Charlie",
+      "balance": 0
+    },
+    {
+      "id": 7,
+      "name": "David",
+      "balance": 0
+    },
+    {
+      "id": 8,
+      "name": "TestUser",
+      "balance": 0
+    },
+    {
+      "id": 9,
+      "name": "TestUser",
+      "balance": 0
+    },
+    {
+      "id": 10,
+      "name": "vihan",
+      "balance": 0
+    },
+    {
+      "id": 11,
+      "name": "vihan",
+      "balance": 0
+    },
+    {
+      "id": 12,
+      "name": "sandeep",
+      "type": "Current",
+      "balance": 0
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "type": "create",
+      "accountId": 1,
+      "amount": 0,
+      "name": "user1",
+      "date": "2026-03-20T13:36:02.030Z"
+    },
+    {
+      "id": 2,
+      "type": "create",
+      "accountId": 2,
+      "amount": 0,
+      "name": "vihan",
+      "date": "2026-03-20T13:54:39.267Z"
+    },
+    {
+      "id": 3,
+      "type": "create",
+      "accountId": 3,
+      "amount": 0,
+      "name": "TestUser",
+      "date": "2026-03-20T14:37:13.705Z"
+    },
+    {
+      "id": 4,
+      "type": "create",
+      "accountId": 4,
+      "amount": 0,
+      "name": "Alice",
+      "date": "2026-03-20T14:38:19.896Z"
+    },
+    {
+      "id": 5,
+      "type": "create",
+      "accountId": 5,
+      "amount": 0,
+      "name": "Bob",
+      "date": "2026-03-20T14:38:27.403Z"
+    },
+    {
+      "id": 6,
+      "type": "create",
+      "accountId": 6,
+      "amount": 0,
+      "name": "Charlie",
+      "date": "2026-03-20T14:39:11.536Z"
+    },
+    {
+      "id": 7,
+      "type": "create",
+      "accountId": 7,
+      "amount": 0,
+      "name": "David",
+      "date": "2026-03-20T14:39:42.365Z"
+    },
+    {
+      "id": 8,
+      "type": "create",
+      "accountId": 8,
+      "amount": 0,
+      "name": "TestUser",
+      "date": "2026-03-20T15:02:54.140Z"
+    },
+    {
+      "id": 9,
+      "type": "deposit",
+      "accountId": 1,
+      "amount": 100,
+      "date": "2026-03-20T15:02:54.154Z"
+    },
+    {
+      "id": 10,
+      "type": "withdraw",
+      "accountId": 1,
+      "amount": 50,
+      "date": "2026-03-20T15:02:54.160Z"
+    },
+    {
+      "id": 11,
+      "type": "create",
+      "accountId": 9,
+      "amount": 0,
+      "name": "TestUser",
+      "date": "2026-03-20T15:03:07.597Z"
+    },
+    {
+      "id": 12,
+      "type": "deposit",
+      "accountId": 1,
+      "amount": 100,
+      "date": "2026-03-20T15:03:07.607Z"
+    },
+    {
+      "id": 13,
+      "type": "withdraw",
+      "accountId": 1,
+      "amount": 50,
+      "date": "2026-03-20T15:03:07.611Z"
+    },
+    {
+      "id": 14,
+      "type": "create",
+      "accountId": 10,
+      "amount": 0,
+      "name": "vihan",
+      "date": "2026-03-20T15:11:34.417Z"
+    },
+    {
+      "id": 15,
+      "type": "create",
+      "accountId": 11,
+      "amount": 0,
+      "name": "vihan",
+      "date": "2026-03-20T15:12:47.737Z"
+    },
+    {
+      "id": "TX-1774020158208",
+      "type": "Create Account",
+      "accountId": 12,
+      "amount": 0,
+      "name": "sandeep",
+      "date": "2026-03-20T15:22:38.208Z",
+      "status": "Completed"
+    },
+    {
+      "id": "TX-1774020287088",
+      "accountId": 1,
+      "name": "user1",
+      "type": "deposit",
+      "amount": 100,
+      "date": "2026-03-20T15:24:47.088Z",
+      "status": "Completed"
+    }
+  ],
+  "idCounter": 13
+}

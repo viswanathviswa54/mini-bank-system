@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Bank - Professional Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for modern, clean icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class='bx bxs-bank logo-icon'></i>
+                <h2>Mini Bank</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="dashboard-section">
+                    <a href="#" class="nav-link">
+                        <i class='bx bxs-dashboard'></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-target="accounts-section">
+                    <a href="#" class="nav-link">
+                        <i class='bx bx-wallet-alt'></i>
+                        <span>Accounts</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-target="deposit-section">
+                    <a href="#" class="nav-link">
+                        <i class='bx bx-down-arrow-circle'></i>
+                        <span>Deposit</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-target="withdraw-section">
+                    <a href="#" class="nav-link">
+                        <i class='bx bx-up-arrow-circle'></i>
+                        <span>Withdraw</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-target="transactions-section">
+                    <a href="#" class="nav-link">
+                        <i class='bx bx-transfer-alt'></i>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <div>
+                        <h1 class="page-title">Banking Dashboard</h1>
+                        <p class="page-subtitle">Welcome back, here is your financial overview.</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="refresh-btn" title="Refresh Data">
+                        <i class='bx bx-refresh'></i>
+                    </button>
+                    <div class="profile-placeholder">
+                        <i class='bx bxs-user-circle'></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Sections -->
+            <div class="content-sections">
+                
+                <!-- Dashboard Overview Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <!-- Stat Cards -->
+                    <div class="cards-grid">
+                        <div class="stat-card primary">
+                            <div class="stat-icon">
+                                <i class='bx bx-dollar-circle'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Balance</h3>
+                                <div class="stat-value" id="total-balance-stat">$0.00</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon info">
+                                <i class='bx bx-wallet'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Accounts</h3>
+                                <div class="stat-value" id="total-accounts-stat">0 Active</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class='bx bx-trending-up'></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Monthly Inflow</h3>
+                                <div class="stat-value">$45,200.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions & Quick Actions -->
+                    <div class="dashboard-grid">
+                        <div class="panel transactions-panel">
+                            <div class="panel-header">
+                                <h2>Recent Transactions</h2>
+                                <button class="btn-text" id="view-all-tx-btn">View All</button>
+                            </div>
+                            <div class="panel-body">
+                                <ul class="transaction-list" id="dashboard-tx-list">
+                                    <!-- Dynamically populated -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Accounts Section -->
+                <section id="accounts-section" class="content-section">
+                    <!-- Quick Actions -->
+                    <div class="cards-grid" style="margin-bottom: 24px;">
+                        <div class="panel" style="margin-bottom: 0;">
+                            <div class="panel-header">
+                                <h2>Create Account</h2>
+                            </div>
+                            <div class="panel-body">
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" id="new-account-name" class="form-control" placeholder="Enter Account Name" style="width: 100%;">
+                                    <select id="new-account-type" class="form-control" style="width: 150px;">
+                                        <option value="Savings">Savings</option>
+                                        <option value="Current">Current</option>
+                                    </select>
+                                    <button id="create-account-btn" class="btn btn-primary" style="white-space: nowrap;"><i class='bx bx-plus'></i> Create</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel" style="margin-bottom: 0;">
+                            <div class="panel-header">
+                                <h2>Check Balance</h2>
+                            </div>
+                            <div class="panel-body">
+                                <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                                    <input type="number" id="check-balance-id" class="form-control" placeholder="Enter Account ID (e.g. 1)" style="width: 100%;">
+                                    <button id="check-balance-btn" class="btn btn-info" style="white-space: nowrap; background-color: var(--info-color); color: white;"><i class='bx bx-search'></i> Check</button>
+                                </div>
+                                <div id="check-balance-result" style="display: none; padding: 12px; background: var(--bg-main); border-radius: 8px; text-align: center; font-weight: 500;">
+                                    <!-- Result goes here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Your Accounts List</h2>
+                        </div>
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table class="data-table" id="accounts-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Account Name</th>
+                                            <th>Account ID</th>
+                                            <th>Type</th>
+                                            <th>Balance</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Deposit Section -->
+                <section id="deposit-section" class="content-section">
+                    <div class="panel form-panel">
+                        <div class="panel-header">
+                            <h2>Deposit Funds</h2>
+                        </div>
+                        <div class="panel-body">
+                            <form id="deposit-form" class="transaction-form">
+                                <div class="form-group">
+                                    <label for="deposit-account">Select Account</label>
+                                    <select id="deposit-account" class="form-control" required>
+                                        <option value="" disabled selected>Select an account</option>
+                                        <!-- Dynamically populated -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="deposit-amount">Amount ($)</label>
+                                    <div class="input-with-icon">
+                                        <i class='bx bx-dollar'></i>
+                                        <input type="number" id="deposit-amount" class="form-control" placeholder="0.00" min="1" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="deposit-reference">Reference / Notes (Optional)</label>
+                                    <input type="text" id="deposit-reference" class="form-control" placeholder="e.g. Salary, Client payment">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary btn-block">Confirm Deposit</button>
+                                </div>
+                                <div class="form-message" id="deposit-message"></div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Withdraw Section -->
+                <section id="withdraw-section" class="content-section">
+                    <div class="panel form-panel">
+                        <div class="panel-header">
+                            <h2>Withdraw Funds</h2>
+                        </div>
+                        <div class="panel-body">
+                            <form id="withdraw-form" class="transaction-form">
+                                <div class="form-group">
+                                    <label for="withdraw-account">Select Account</label>
+                                    <select id="withdraw-account" class="form-control" required>
+                                        <option value="" disabled selected>Select an account</option>
+                                        <!-- Dynamically populated -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="withdraw-amount">Amount ($)</label>
+                                    <div class="input-with-icon">
+                                        <i class='bx bx-dollar'></i>
+                                        <input type="number" id="withdraw-amount" class="form-control" placeholder="0.00" min="1" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="withdraw-pin">Authorization PIN</label>
+                                    <input type="password" id="withdraw-pin" class="form-control" placeholder="****" required>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-danger btn-block">Confirm Withdrawal</button>
+                                </div>
+                                <div class="form-message" id="withdraw-message"></div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transactions Section -->
+                <section id="transactions-section" class="content-section">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>Transaction History</h2>
+                            <div class="panel-actions">
+                                <button class="btn btn-outline"><i class='bx bx-export'></i> Export</button>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Description</th>
+                                            <th>Reference ID</th>
+                                            <th>Type</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactions-table-body">
+                                        <!-- Dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
